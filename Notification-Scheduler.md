@@ -18,9 +18,14 @@ import java.util.Date;
 
 public class NotificationScheduler
 {
+    //this is a generic object that we pass with all data that we want display in the notification
     private Object object;
+
+    //also we asociate an id for the notification for make it unique
     private int id;
     private Context mContext;
+
+    //we use this alarm manager to create the alarm with the notification
     private AlarmManager alarmManager;
 
     public NotificationScheduler(Context mContext, Object object)
@@ -30,13 +35,20 @@ public class NotificationScheduler
         this.id = Integer.parseInt(object.getId());
         this.alarmManager = (AlarmManager) mContext.getSystemService(Context.ALARM_SERVICE);
     }
-
+    
+    //This method will create our custom Notification and return it.
     public Notification getDefaultNotification(int id, Object object)
     {
+        //In this example we use NotificationCompat
         NotificationCompat.Builder builder = new NotificationCompat.Builder(mContext);
+
+        //We create two intents, the main intent would be executed when the user click into the notification
+        //and launch the MainActivity, and a second PendingIntent, in that intent we put into the main Intent.
+        //this pendidng intent would be asocited with the alarm that we would create after.
         Intent intent = new Intent(mContext, MainActivity.class);
         PendingIntent pi = PendingIntent.getActivity(mContext, id, intent, PendingIntent.FLAG_UPDATE_CURRENT);
 
+        //In this part we set up the Notification, we configure their icon, title, message, ticker and display time.
         builder.setSmallIcon(R.mipmap.ic_launcher_filmsfy)
                 .setWhen(System.currentTimeMillis())
                 .setContentTitle("New Notification from Object")
