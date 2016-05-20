@@ -58,10 +58,13 @@ public class NotificationScheduler
 
         return builder.build();
     }
-
+    
+    //This method will send the notification with the alarm
     public void scheduleNotification()
     {
-        Notification notification = getDefaultNotification(id, film);
+        //We create our custom notification passing the id and the object data that the notification will display.
+        Notification notification = getDefaultNotification(id, object);
+
         Intent notificationIntent = new Intent(mContext, NotificationPublisher.class);
         notificationIntent.putExtra("NOTIFICATION_ID", id);
         notificationIntent.putExtra("NOTIFICATION", notification);
