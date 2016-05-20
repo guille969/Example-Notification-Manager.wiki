@@ -64,12 +64,17 @@ public class NotificationScheduler
     {
         //We create our custom notification passing the id and the object data that the notification will display.
         Notification notification = getDefaultNotification(id, object);
-
+        //We create an Intent to the class that will do the publish of the notification, in this case this class will be a Broadcast Receiver
         Intent notificationIntent = new Intent(mContext, NotificationPublisher.class);
+
+        //The next step is asociate to the intent the id and our notification.
         notificationIntent.putExtra("NOTIFICATION_ID", id);
         notificationIntent.putExtra("NOTIFICATION", notification);
+
+        //Create a PendingIntent and put into our notificationIntent and our id.
         PendingIntent pendingIntent = PendingIntent.getBroadcast(mContext, id, notificationIntent, PendingIntent.FLAG_UPDATE_CURRENT);
 
+        //Int this part we calculate the date in millis that the notification will be show.
         SimpleDateFormat fmtIn = new SimpleDateFormat("yyyy-MM-dd");
         Date date = null;
         try
@@ -80,13 +85,17 @@ public class NotificationScheduler
         {
             e.printStackTrace();
         }
-
+        
+        //Calculate the delay of the future date and the current date
         long delay = date.getTime() - System.currentTimeMillis();
+        //We add this delay to the current time of the app and save it in a varible.
         long futureInMillis = SystemClock.elapsedRealtime() + delay;
-
+        
+        //Set the allarm with the specified time in millis and our PendingIntent with our custom notification
         alarmManager.set(AlarmManager.ELAPSED_REALTIME_WAKEUP, futureInMillis, pendingIntent);
     }
 
+    //This method give us the possibility of cancel an active notification before it will be displayed
     public void cancelNotification()
     {
         Intent notificationIntent = new Intent(mContext, NotificationPublisher.class);
